@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://prawaritechsolutions.com/sitemap.xml
+Sitemap: https://www.prawaritechsolutions.com/sitemap.xml
