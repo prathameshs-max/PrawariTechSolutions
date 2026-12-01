@@ -147,7 +147,8 @@ nav a:hover{color:var(--violet)}
 .shot-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
 .shot-tabs button{font:inherit;font-weight:700;font-size:.9rem;min-height:40px;padding:8px 14px;border-radius:999px;border:1.5px solid #3A4A78;background:transparent;color:#E6EBF7;cursor:pointer}
 .shot-tabs button[aria-selected="true"]{background:#A3F7BF;color:#0B3B1E;border-color:#A3F7BF}
-.shots img{border-radius:12px;width:100%;height:auto;aspect-ratio:1536/674;object-fit:cover;object-position:top left}
+.media{border-radius:12px;overflow:hidden;aspect-ratio:16/9;background:#0b1430}
+.media video,.media img{width:100%;height:100%;display:block;object-fit:contain}
 .case-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
 .annam-card{background:var(--amber-l);border-radius:24px;padding:34px;display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:center}
 .annam-card .qr{background:#fff;border-radius:18px;padding:16px;box-shadow:0 20px 40px -24px rgba(90,46,4,.5)}
@@ -379,12 +380,16 @@ footer a{color:#fff}
       </div>
       <div class="shots">
         <div class="shot-tabs" role="tablist" aria-label="Spice N Fire screens">
-          <button role="tab" aria-selected="true" data-src="/assets/shot-owner.jpg" data-alt="Owner dashboard with net sales, profit estimates, expenses and stock alerts">Owner dashboard</button>
+          <button role="tab" aria-selected="true" data-video="/assets/snf-owner.mp4" data-poster="/assets/snf-owner-poster.jpg" data-alt="Video tour of the owner dashboard, tables, reports and staff permissions">Owner dashboard</button>
           <button role="tab" aria-selected="false" data-src="/assets/shot-kitchen.jpg" data-alt="Kitchen display with orders in new, accepted, preparing and ready columns">Kitchen display</button>
-          <button role="tab" aria-selected="false" data-src="/assets/shot-inventory.jpg" data-alt="Inventory with stock levels, reorder points, suppliers and low stock alerts">Inventory</button>
-          <button role="tab" aria-selected="false" data-src="/assets/shot-pos.jpg" data-alt="POS billing screen with menu items and dine-in, takeaway and delivery options">POS billing</button>
+          <button role="tab" aria-selected="false" data-video="/assets/snf-ordering.mp4" data-poster="/assets/snf-ordering-poster.jpg" data-alt="Video of the full ordering flow from POS and QR menu to the kitchen">POS &amp; ordering</button>
+          <button role="tab" aria-selected="false" data-video="/assets/snf-money.mp4" data-poster="/assets/snf-money-poster.jpg" data-alt="Video of inventory, recipe costing, expenses, Zomato and Swiggy reconciliation and profit">Inventory &amp; expenses</button>
+          <button role="tab" aria-selected="false" data-video="/assets/snf-delivery.mp4" data-poster="/assets/snf-delivery-poster.jpg" data-alt="Video of a delivery from rider assignment to delivered and cash collected">Delivery</button>
         </div>
-        <img id="shot" src="/assets/shot-owner.jpg" alt="Owner dashboard with net sales, profit estimates, expenses and stock alerts" width="1200" height="527" loading="lazy">
+        <div class="media">
+          <video id="shot-video" src="/assets/snf-owner.mp4" poster="/assets/snf-owner-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Video tour of the owner dashboard, tables, reports and staff permissions"></video>
+          <img id="shot" src="/assets/shot-kitchen.jpg" alt="" width="1200" height="527" loading="lazy" hidden>
+        </div>
       </div>
     </article>
 
@@ -503,10 +508,18 @@ footer a{color:#fff}
   }, 1300);
 })();
 (function(){
-  var tabs = document.querySelectorAll('.shot-tabs button'), img = document.getElementById('shot');
+  var tabs = document.querySelectorAll('.shot-tabs button'), img = document.getElementById('shot'), vid = document.getElementById('shot-video');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) { vid.removeAttribute('autoplay'); vid.controls = true; vid.pause(); }
   tabs.forEach(function(t){ t.addEventListener('click', function(){
     tabs.forEach(function(x){ x.setAttribute('aria-selected', x === t); });
-    img.src = t.dataset.src; img.alt = t.dataset.alt;
+    if (t.dataset.video) {
+      img.hidden = true; vid.hidden = false;
+      vid.poster = t.dataset.poster; vid.src = t.dataset.video; vid.setAttribute('aria-label', t.dataset.alt);
+      if (!reduce) { var p = vid.play(); if (p && p.catch) p.catch(function(){}); }
+    } else {
+      vid.pause(); vid.hidden = true; img.hidden = false; img.src = t.dataset.src; img.alt = t.dataset.alt;
+    }
   }); });
 })();
 (function(){
