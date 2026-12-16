@@ -25,8 +25,8 @@ export default function DemoLogins() {
           {spiceNFire.logins.map((l) => (
             <tr key={l.user} className="border-t border-line">
               <td className="py-1.5">{l.role}</td>
-              <td><button type="button" className="font-mono hover:text-brand" onClick={() => copy(l.user)}>{l.user}</button></td>
-              <td><button type="button" className="font-mono hover:text-brand" onClick={() => copy(l.pass)}>{l.pass}</button></td>
+              <td><button type="button" className="-mx-1.5 min-h-8 rounded px-1.5 font-mono hover:text-brand" onClick={() => copy(l.user)}>{l.user}</button></td>
+              <td><button type="button" className="-mx-1.5 min-h-8 rounded px-1.5 font-mono hover:text-brand" onClick={() => copy(l.pass)}>{l.pass}</button></td>
             </tr>
           ))}
         </tbody>

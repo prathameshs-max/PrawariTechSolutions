@@ -42,7 +42,7 @@ export default function ContactBand({ asPage = false }: { asPage?: boolean }) {
             <li className="flex gap-3"><Icon name="clock" className="h-5 w-5 shrink-0 text-mint" />{company.hours}</li>
           </ul>
         </div>
-        <EnquiryForm />
+        <EnquiryForm headingLevel={asPage ? "h2" : "h3"} />
       </div>
     </section>
   );

@@ -10,7 +10,8 @@ const empty: EnquiryInput = { name: "", company: "", email: "", phone: "", indus
 
 type Status = { kind: "idle" } | { kind: "sending" } | { kind: "sent" } | { kind: "failed"; wa: string };
 
-export default function EnquiryForm() {
+export default function EnquiryForm({ headingLevel = "h3" }: { headingLevel?: "h2" | "h3" }) {
+  const H = headingLevel;
   const [values, setValues] = useState<EnquiryInput>(empty);
   const [errors, setErrors] = useState<EnquiryErrors>({});
   const [status, setStatus] = useState<Status>({ kind: "idle" });
@@ -24,9 +25,17 @@ export default function EnquiryForm() {
     if (errors[k]) setErrors((er) => ({ ...er, [k]: undefined }));
   };
 
-  const whatsappText = (v: EnquiryInput) =>
-    `Hi Prawari Tech, I'm ${v.name}${v.company ? ` from ${v.company}` : ""}. ` +
-    `${v.service ? `I'm interested in: ${v.service}. ` : ""}${v.message}`;
+  // Builds the WhatsApp message from whatever has been typed so far; with nothing typed it is a plain greeting.
+  const whatsappText = (v: EnquiryInput) => {
+    const name = v.name.trim();
+    const company = v.company.trim();
+    const parts = [
+      name ? `Hi Prawari Tech, I'm ${name}${company ? ` from ${company}` : ""}.` : "Hi Prawari Tech, I'd like a free consultation.",
+      v.service ? `I'm interested in: ${v.service}.` : "",
+      v.message.trim(),
+    ];
+    return parts.filter(Boolean).join(" ");
+  };
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -69,7 +78,7 @@ export default function EnquiryForm() {
   if (status.kind === "sent") {
     return (
       <div role="status" className="rounded-[var(--radius-card)] bg-white p-8 text-ink">
-        <h3 className="text-[1.5rem] font-extrabold">Thank you. Your enquiry has reached us.</h3>
+        <H className="text-[1.5rem] font-extrabold">Thank you. Your enquiry has reached us.</H>
         <p className="mt-3 text-muted">We reply the same day, by phone, WhatsApp or email, whichever you prefer.</p>
         <button type="button" className="btn btn-ghost mt-6 text-brand" onClick={() => setStatus({ kind: "idle" })}>Send another enquiry</button>
       </div>
@@ -88,7 +97,7 @@ export default function EnquiryForm() {
 
   return (
     <form noValidate onSubmit={onSubmit} className="rounded-[var(--radius-card)] bg-white p-6 text-ink md:p-8" aria-labelledby="form-h">
-      <h3 id="form-h" className="text-[1.5rem] font-extrabold">Request a free consultation</h3>
+      <H id="form-h" className="text-[1.5rem] font-extrabold">Request a free consultation</H>
       <p className="mt-1 text-[0.95rem] text-muted">Fields marked * are required. We reply the same day.</p>
       <div className="mt-6 grid gap-5 sm:grid-cols-2">
         <div>

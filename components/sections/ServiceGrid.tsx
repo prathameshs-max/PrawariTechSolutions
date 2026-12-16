@@ -4,6 +4,8 @@ import SectionHead from "../ui/SectionHead";
 import { services } from "@/content/services";
 
 export default function ServiceGrid({ heading = true }: { heading?: boolean }) {
+  // Card titles sit under the section heading on the home page, directly under the page title elsewhere.
+  const H = heading ? "h3" : "h2";
   const [lead, ...rest] = services;
   return (
     <section aria-labelledby={heading ? "svc-h" : undefined} className="band bg-white">
@@ -21,7 +23,7 @@ export default function ServiceGrid({ heading = true }: { heading?: boolean }) {
               <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/10 text-mint">
                 <Icon name={lead.icon} />
               </span>
-              <h3 className="mt-6 text-[clamp(1.6rem,2.6vw,2.2rem)] font-extrabold">{lead.title}</h3>
+              <H className="mt-6 text-[clamp(1.6rem,2.6vw,2.2rem)] font-extrabold">{lead.title}</H>
               <p className="mt-3 max-w-[48ch] text-haze">{lead.short}</p>
               <span className="mt-auto pt-8 font-semibold text-mint">See how our CRM works</span>
               </div>
@@ -41,7 +43,7 @@ export default function ServiceGrid({ heading = true }: { heading?: boolean }) {
                 <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-paper text-brand">
                   <Icon name={s.icon} />
                 </span>
-                <h3 className="mt-5 text-[1.3rem] font-bold">{s.title}</h3>
+                <H className="mt-5 text-[1.3rem] font-bold">{s.title}</H>
                 <p className="mt-2 text-[0.98rem] text-muted">{s.short}</p>
                 <span className="mt-auto pt-5 font-semibold text-brand">Learn more</span>
               </Link>

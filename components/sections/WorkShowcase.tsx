@@ -7,6 +7,7 @@ import DemoLogins from "./DemoLogins";
 import { annam, spiceNFire } from "@/content/work";
 
 export default function WorkShowcase({ heading = true, full = false }: { heading?: boolean; full?: boolean }) {
+  const H = heading ? "h3" : "h2";
   return (
     <section aria-labelledby={heading ? "work-h" : undefined} className="band bg-white">
       <div className="wrap">
@@ -19,7 +20,7 @@ export default function WorkShowcase({ heading = true, full = false }: { heading
         <article className="mt-12 grid gap-8 rounded-[var(--radius-card)] border border-line p-5 md:p-8 lg:grid-cols-[1fr_1.35fr]">
           <div>
             <span className="inline-block rounded-full bg-paper px-3 py-1 text-[0.85rem] font-semibold text-brand">{spiceNFire.label}</span>
-            <h3 className="mt-4 text-[clamp(1.7rem,3vw,2.4rem)] font-extrabold">{spiceNFire.title}</h3>
+            <H className="mt-4 text-[clamp(1.7rem,3vw,2.4rem)] font-extrabold">{spiceNFire.title}</H>
             <p className="kicker mt-1">{spiceNFire.kind}</p>
             <p className="mt-4 text-muted">{spiceNFire.text}</p>
             <ul className="mt-5 grid gap-2">
@@ -38,8 +39,8 @@ export default function WorkShowcase({ heading = true, full = false }: { heading
 
         <article className="mt-6 grid items-center gap-8 rounded-[var(--radius-card)] bg-paper p-5 md:grid-cols-[1fr_auto] md:p-8">
           <div>
-            <span className="inline-block rounded-full bg-white px-3 py-1 text-[0.85rem] font-semibold text-growth">{annam.label}</span>
-            <h3 className="mt-4 text-[1.6rem] font-extrabold">{annam.title}</h3>
+            <span className="inline-block rounded-full bg-white px-3 py-1 text-[0.85rem] font-semibold text-growth-ink">{annam.label}</span>
+            <H className="mt-4 text-[1.6rem] font-extrabold">{annam.title}</H>
             <p className="mt-3 max-w-[60ch] text-muted">{annam.text}</p>
             <ul className="mt-4 flex flex-wrap gap-2">
               {annam.points.map((p) => (
