@@ -84,8 +84,8 @@ export default function Footer() {
             © {year} {company.name}. MSME Reg. No. {company.registrations.msme} · Shop Act (BMC) Intimation No. {company.registrations.shopAct}
           </p>
           <p className="flex gap-5">
-            <Link className="hover:text-white" href="/privacy">Privacy policy</Link>
-            <Link className="hover:text-white" href="/terms">Terms and conditions</Link>
+            <Link className="inline-flex min-h-6 items-center hover:text-white" href="/privacy">Privacy policy</Link>
+            <Link className="inline-flex min-h-6 items-center hover:text-white" href="/terms">Terms and conditions</Link>
           </p>
         </div>
       </div>
