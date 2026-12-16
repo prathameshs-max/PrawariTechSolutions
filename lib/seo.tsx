@@ -33,7 +33,8 @@ export function organizationJsonLd() {
     },
     openingHours: company.hoursSchema,
     areaServed: [...company.areas.map((a) => ({ "@type": "City", name: a })), { "@type": "Country", name: "India" }],
-    founder: company.people.map((p) => ({ "@type": "Person", name: p.name })),
+    founder: company.people.map((p) => ({ "@type": "Person", name: p.name, ...(p.role ? { jobTitle: p.role } : {}) })),
+    ...(company.social.length ? { sameAs: company.social.map((s) => s.href) } : {}),
     identifier: [{ "@type": "PropertyValue", name: "Udyam (MSME) registration", value: company.registrations.msme }],
     description:
       "CRM and ERP software, business process automation, data analytics dashboards, restaurant management systems, custom software and websites for businesses in Mumbai, Thane and Navi Mumbai.",
