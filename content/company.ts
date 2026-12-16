@@ -32,14 +32,14 @@ export const company = {
     },
     {
       name: "Umeshwari Samal",
-      role: "",
+      role: "Co-Founder",
       phone: "+918433524661",
       phoneDisplay: "+91 84335 24661",
       whatsappText: "Hi Umeshwari, I'd like to talk to Prawari Tech.",
     },
   ],
-  // Social profiles: add the full address once each page exists, e.g. "https://www.linkedin.com/company/...".
-  social: [] as { label: string; href: string }[],
+  // Social profiles shown in the footer and listed for search engines.
+  social: [{ label: "LinkedIn", href: "https://www.linkedin.com/in/prawari-tech-solutions-710515453/" }] as { label: string; href: string }[],
 } as const;
 
 export const primaryWhatsApp = company.people[0].phone;
