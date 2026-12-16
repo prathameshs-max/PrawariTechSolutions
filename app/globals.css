@@ -7,6 +7,8 @@
   --color-brand: #1e3a8a;
   --color-brand-2: #2f4fc9;
   --color-growth: #16a34a;
+  /* Darker green for small text on white (passes 4.5:1 contrast). */
+  --color-growth-ink: #15803d;
   --color-mint: #a3f7bf;
   --color-ink: #0e1a3a;
   --color-muted: #4a5675;
@@ -24,7 +26,7 @@
 @layer base {
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
-.motion-pending [data-intro] { opacity: 0; }
+.motion-pending [data-intro]:not(h1) { opacity: 0; }
 :root {
   --header-h: 72px;
 }
@@ -163,7 +165,7 @@ a.card.tilt:hover { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotat
 .ba-old s { text-decoration: line-through; text-decoration-color: rgba(190,18,60,.55); text-decoration-thickness: 2px; }
 .motion-on .ba-old s { text-decoration: none; background: linear-gradient(rgba(190,18,60,.55), rgba(190,18,60,.55)) no-repeat 0 58% / 0% 2px; transition: background-size .6s ease; }
 .motion-on .ba-row.done .ba-old s { background-size: 100% 2px; }
-.motion-on .ba-new { opacity: .25; transition: opacity .5s ease .45s; }
+.motion-on .ba-new { opacity: .7; transition: opacity .5s ease .45s; }
 .motion-on .ba-row.done .ba-new { opacity: 1; }
 .motion-on .ba-arrow { opacity: 0; transform: translateX(-6px); transition: opacity .4s ease .3s, transform .4s ease .3s; }
 .motion-on .ba-row.done .ba-arrow { opacity: 1; transform: none; }
