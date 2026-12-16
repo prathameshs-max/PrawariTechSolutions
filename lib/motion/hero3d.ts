@@ -588,9 +588,20 @@ export function initHero3D(el: HeroElements) {
   });
   visObs.observe(track);
   let raf = 0;
+  let last = 0;
+  // Full frame rate while the story is moving (scroll, pointer, intro); about 30 fps for the idle float.
   const loop = (now: number) => {
-    if (visible && !frozen) frame(now);
     raf = requestAnimationFrame(loop);
+    if (!visible || frozen) return;
+    readScroll();
+    const moving =
+      now - t0 < 2400 ||
+      Math.abs(target - prog) > 1e-3 ||
+      Math.abs(mx - pmx) > 2e-3 ||
+      Math.abs(my - pmy) > 2e-3;
+    if (!moving && now - last < 32) return;
+    last = now;
+    frame(now);
   };
   raf = requestAnimationFrame(loop);
 

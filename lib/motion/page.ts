@@ -17,8 +17,17 @@ export function initPageMotion(root: HTMLElement) {
 
   const ctx = gsap.context(() => {
     // Hero entrance: one short, ordered sequence on load.
-    const intro = root.querySelectorAll<HTMLElement>("[data-intro]");
-    if (intro.length) gsap.fromTo(intro, { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "power3.out", stagger: 0.08, delay: 0.05 });
+    // Headlines stay visible from the first paint (they are what Google times as "page shown") and only rise;
+    // the lines around them fade in.
+    const intro = Array.from(root.querySelectorAll<HTMLElement>("[data-intro]"));
+    intro.forEach((el, i) => {
+      const headline = el.tagName === "H1";
+      gsap.fromTo(
+        el,
+        { y: headline ? 14 : 22, opacity: headline ? 1 : 0 },
+        { y: 0, opacity: 1, duration: 0.7, ease: "power3.out", delay: 0.05 + i * 0.08 },
+      );
+    });
     document.documentElement.classList.remove("motion-pending");
 
     // Cards and steps arrive in a short stagger as their group scrolls into view.
