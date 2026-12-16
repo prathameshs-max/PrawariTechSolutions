@@ -1,1 +1,5 @@
-{ "cleanUrls": false, "trailingSlash": false }
+{
+  "framework": "nextjs",
+  "regions": ["lhr1"],
+  "git": { "deploymentEnabled": { "next-rebuild": false } }
+}
