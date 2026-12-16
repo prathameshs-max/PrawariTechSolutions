@@ -72,7 +72,7 @@ export default function Footer() {
           {company.social.length > 0 && (
             <ul className="mt-6 flex gap-4 text-[0.95rem]">
               {company.social.map((s) => (
-                <li key={s.href}><a className="hover:text-white" href={s.href} target="_blank" rel="noopener">{s.label}</a></li>
+                <li key={s.href}><a className="inline-flex min-h-6 items-center hover:text-white" href={s.href} target="_blank" rel="noopener">{s.label}</a></li>
               ))}
             </ul>
           )}
