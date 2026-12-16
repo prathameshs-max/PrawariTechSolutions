@@ -1,1 +1,4 @@
-{ "cleanUrls": false, "trailingSlash": false }
+{
+  "framework": "nextjs",
+  "regions": ["lhr1"]
+}
